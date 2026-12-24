@@ -3,376 +3,261 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아랫목 | 따뜻한 겨울</title>
-<meta name="description" content="성에 낀 창문을 닦고 들어와, 부엌을 지나 아랫목에서 쉬어 가는 겨울 페이지.">
-<meta name="theme-color" content="#1d3b50">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='13' fill='%23f0801f'/><path d='M16 6q6-6 10-3-3 6-10 3' fill='%23567a45'/></svg>">
+<title>아랫목 | 난로 곁의 겨울밤2</title>
+<meta name="description" content="불씨 하나에서 시작해 방 안이 따뜻해지기까지. 스크롤로 난로를 피우는 겨울 페이지.">
+<meta name="theme-color" content="#080504">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2q11 10 9 19a9 9 0 0 1-18 0q0-6 5-10 0 5 3 6 4-6 1-15' fill='%23ff6a2b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root {
-  --night: #1d3b50;
-  --snow: #eaf2f5;
-  --yuzu: #f5c24c;
-  --tangerine: #f0801f;
-  --redbean: #6b2731;
-  --wood: #8a4b2a;
-  --ink: #3b161c;
-  --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --coal: #080504;
+  --soot: #150e0a;
+  --line: #3a2a20;
+  --ash: #f3e9dc;
+  --smoke: #b3a496;
+  --ember: #ff6a2b;
+  --flame: #ffb454;
+  --gutter: clamp(1.25rem, 4.7vw, 5rem);
+  --nav: 4.25rem;
 }
 * { box-sizing: border-box; margin: 0; }
+html { background: var(--coal); scroll-padding-top: var(--nav); }
 body {
-  background: var(--redbean);
-  color: var(--ink);
-  font: 1.0625rem/1.75 var(--body);
+  color: var(--ash);
+  font: 1.0625rem/1.75 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-h1, h2, h3, button { font-family: var(--display); font-weight: 400; }
-h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.2; }
-button { font-size: 1.125rem; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 4px; }
+h1, h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.16; }
+h2 { font-size: clamp(2.125rem, 4.6vw, 3.75rem); }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 20; background: var(--ash); color: var(--coal); padding: .5rem 1rem; }
+.skip:focus { top: 1rem; }
 
-/* 창밖 */
-.outside {
-  position: relative;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  padding: 3rem var(--gutter) 7rem;
-  background: var(--night);
-  color: var(--snow);
-  overflow: hidden;
+nav {
+  position: fixed; inset: 0 0 auto; z-index: 10;
+  height: var(--nav);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 var(--gutter);
+  background: rgb(8 5 4 / .97);
+  border-bottom: 1px solid rgb(58 42 32 / .6);
 }
-.outside > * { position: relative; }
-#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.outside h1 { font-size: clamp(2.75rem, 6vw, 5.25rem); line-height: 1.15; }
-.outside p { max-width: 24em; margin: 1.5rem 0 2rem; font-size: 1.1875rem; }
-.melt {
-  padding: .7rem 1.4rem;
-  border: 0;
-  border-radius: 2rem;
-  background: var(--yuzu);
-  color: var(--ink);
-}
-.melt:hover { background: #ffd673; }
-.melt:focus-visible { outline-color: var(--snow); }
+nav a { text-decoration: none; padding: .5rem 0; }
+nav a:hover { color: var(--flame); }
+nav div { display: flex; gap: clamp(1rem, 3vw, 2.5rem); }
+.brand { display: flex; align-items: center; gap: .6rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -.03em; }
+.brand svg { width: 1.5rem; }
 
-.window { width: 100%; max-width: calc((100svh - 11rem) * 1.25); min-width: min(100%, 20rem); justify-self: center; }
-.pane {
-  position: relative;
-  aspect-ratio: 5 / 4;
-  border: clamp(10px, 1.4vw, 18px) solid var(--wood);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 0 110px 10px rgb(245 194 76 / .3);
+/* 난로 이야기 */
+.js .story { height: 560vh; }
+.stage { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.js .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 42% 52% at 69% 52%, #8a3a10, #3b1808 48%, transparent 75%);
+  opacity: calc(.12 + var(--heat, 0) * .75);
 }
-.pane > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#frost { touch-action: pan-y; cursor: grab; transition: opacity 1.4s; }
-#frost.gone { opacity: 0; }
-.bars { pointer-events: none; }
-.bars::before, .bars::after { content: ""; position: absolute; background: var(--wood); }
-.bars::before { left: 50%; top: 0; bottom: 0; width: clamp(7px, 1vw, 12px); transform: translateX(-50%); }
-.bars::after { top: 38%; left: 0; right: 0; height: clamp(7px, 1vw, 12px); }
-.sill { display: block; width: 108%; margin: -14px -4% 0; position: relative; }
-.steam { animation: steam 4s ease-in-out infinite alternate; }
-@keyframes steam { from { transform: translateY(5px); opacity: .45; } to { transform: translateY(-5px); opacity: .9; } }
-
-.drift { position: absolute; left: 0; bottom: -1px; width: 100%; height: 5rem; }
-
-/* 부엌 */
-.kitchen { background: var(--yuzu); padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
-.kitchen > p, .floor > .lead { max-width: 34em; margin-top: 1rem; font-size: 1.1875rem; }
-.shelf {
-  list-style: none;
-  padding: 0;
-  margin-top: 3rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 11rem; pointer-events: none;
+  background: linear-gradient(transparent, rgb(8 5 4 / .88) 60%);
 }
-.shelf li { padding-right: clamp(1.25rem, 3vw, 3rem); }
-.shelf .thing {
-  display: flex;
-  align-items: flex-end;
-  height: 13rem;
-  margin-right: calc(-1 * clamp(1.25rem, 3vw, 3rem));
-  border-bottom: 16px solid var(--wood);
+.lines { position: absolute; z-index: 1; left: var(--gutter); top: calc(var(--nav) + (100% - var(--nav) - 7rem) / 2); width: min(33rem, 42vw); }
+.line { padding: 1rem 0; }
+.js .line {
+  position: absolute; left: 0; top: 0; width: 100%;
+  transform: translateY(-50%);
+  opacity: 0; visibility: hidden;
+  transition: opacity .35s, visibility 0s .35s;
 }
-.shelf li:last-child, .shelf li:last-child .thing { padding-right: 0; margin-right: 0; }
-.thing svg { height: 100%; width: auto; max-width: 90%; display: block; }
-.shelf h3 { font-size: 1.75rem; margin: 1.5rem 0 .5rem; }
+.js .line.on { opacity: 1; visibility: visible; transition: opacity .5s .15s, visibility 0s .15s; }
+.line h1, .line h2 { font-size: clamp(2.625rem, 5.9vw, 5.5rem); line-height: 1.12; }
+.line h1 span, .line h2 span { display: block; color: var(--ember); }
+.line p { color: var(--smoke); font-size: 1.1875rem; max-width: 24em; margin-top: 1.5rem; }
+.go {
+  display: inline-block; margin-top: 2rem; padding: .75rem 1.6rem;
+  border-radius: 3rem; background: var(--ember); color: #1d0a02; font-weight: 600; text-decoration: none;
+}
+.go:hover { background: var(--flame); }
 
-/* 아랫목 */
-.floor { background: var(--redbean); color: #ffeed2; padding: clamp(4rem, 9vw, 8rem) var(--gutter) 4rem; }
+.temp { position: absolute; right: var(--gutter); top: calc(var(--nav) + 2rem); display: none; text-align: right; }
+.js .temp { display: block; }
+.temp b { display: block; font-size: 2.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.temp span { color: var(--smoke); }
+
+.steps {
+  position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 1.5rem;
+  display: none; grid-template-columns: repeat(5, 1fr);
+  list-style: none; padding: 0;
+}
+.js .steps { display: grid; }
+.steps button { width: 100%; text-align: left; padding: .75rem 0 .9rem; color: var(--smoke); }
+.steps button:hover, .steps [aria-current] { color: var(--ash); }
+.steps i { display: block; height: 3px; margin-bottom: .75rem; background: var(--line); }
+.steps i::after {
+  content: ""; display: block; height: 100%;
+  background: linear-gradient(90deg, var(--ember), var(--flame));
+  transform: scaleX(var(--fill, 0)); transform-origin: left;
+}
+
+/* 간식 */
+.snacks, .tonight { padding: clamp(5rem, 11vw, 9rem) var(--gutter); }
+.intro { color: var(--smoke); font-size: 1.1875rem; margin-top: 1rem; max-width: 34em; }
+.bench { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: 3.5rem; }
+.menu { border-top: 1px solid var(--line); }
+.menu > div { border-bottom: 1px solid var(--line); }
+.menu h3 { font: inherit; }
+.menu button {
+  width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 1.15rem 0; text-align: left; font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em;
+}
+.menu button small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--smoke); }
+.menu button:hover, .menu [aria-expanded="true"] { color: var(--flame); }
+.menu p { padding: 0 0 1.5rem; color: var(--smoke); max-width: 30em; }
+.viewer {
+  position: relative; min-height: 32rem; border-radius: 1.75rem; overflow: hidden;
+  background: radial-gradient(ellipse 55% 55% at 50% 52%, #6b2c0d, #2a1208 55%, var(--soot) 85%);
+}
+.viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.viewer canvas:active { cursor: grabbing; }
+.viewer p { position: absolute; left: 0; right: 0; bottom: 1.25rem; text-align: center; color: #d5c3b3; pointer-events: none; }
+.no3d .viewer { display: none; }
+.no3d .bench { grid-template-columns: minmax(0, 46rem); }
+
+/* 오늘 밤 */
+.tonight { border-top: 1px solid var(--line); }
 .basket { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 3rem 0 2rem; }
-.gyul {
-  width: clamp(5.5rem, 13vw, 9.5rem);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-}
+.gyul { width: clamp(5.25rem, 12vw, 8.75rem); border-radius: 50%; }
 .gyul svg { display: block; width: 100%; }
-.gyul .inside { display: none; }
-.gyul.open .inside { display: inline; }
-.gyul.open .whole { display: none; }
 .gyul:hover svg { transform: rotate(-6deg); }
-.gyul[aria-pressed="true"] { background: #8a3a43; }
-.note {
-  min-height: 7.5rem;
-  max-width: 26em;
-  font: clamp(1.375rem, 2.6vw, 2rem)/1.5 var(--display);
-  color: var(--yuzu);
-}
-footer { margin-top: 4rem; }
+.gyul .inside, .gyul.open .whole { display: none; }
+.gyul.open .inside { display: inline; }
+.gyul[aria-pressed="true"] { background: #3d1b0c; }
+.note { min-height: 7rem; max-width: 24em; font-size: clamp(1.375rem, 2.6vw, 2.125rem); font-weight: 500; line-height: 1.45; letter-spacing: -.02em; color: var(--flame); }
+
+footer { border-top: 1px solid var(--line); padding: 2.5rem var(--gutter) 3rem; color: var(--smoke); display: grid; gap: .5rem; }
+footer p { max-width: 46em; }
 
 @media (max-width: 800px) {
-  .outside { grid-template-columns: minmax(0, 1fr); align-content: center; padding-top: 2.5rem; gap: 2.5rem; }
-  .outside p { margin: 1rem 0 1.5rem; }
-  .window { max-width: 34rem; }
-  .shelf { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
-  .shelf li { padding-right: 0; }
-  .shelf .thing { margin-right: 0; height: 10rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .steam { animation: none; }
-  #frost { transition: none; }
+  .glow { background: radial-gradient(ellipse 75% 38% at 50% 62%, #8a3a10, #3b1808 48%, transparent 75%); }
+  .lines { top: calc(var(--nav) + 1.75rem); width: auto; right: var(--gutter); }
+  .js .line { transform: none; }
+  .line { padding: 0; }
+  .line p { font-size: 1.0625rem; margin-top: .75rem; }
+  .go { margin-top: 1rem; padding: .55rem 1.25rem; }
+  .temp { top: calc(var(--nav) + 1.6rem); font-size: .875rem; }
+  .temp b { font-size: 1.75rem; }
+  .steps { gap: .35rem; }
+  .steps button { font-size: .875rem; }
+  .bench { grid-template-columns: minmax(0, 1fr); }
+  .viewer { min-height: 22rem; order: -1; }
+  nav div a:last-child { display: none; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#snacks">본문으로 바로가기</a>
+<nav aria-label="주 메뉴">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2q11 10 9 19a9 9 0 0 1-18 0q0-6 5-10 0 5 3 6 4-6 1-15" fill="#ff6a2b"/></svg>아랫목</a>
+  <div><a href="#top">난로</a><a href="#snacks">간식</a><a href="#tonight">오늘 밤</a></div>
+</nav>
+
 <main>
-<section class="outside">
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <div>
-    <h1>밖은 춥고<br>방은 따뜻해요</h1>
-    <p>창문에 성에가 꼈네요. 손으로 문질러 안을 들여다보세요.</p>
-    <button class="melt" type="button">성에 모두 녹이기</button>
-  </div>
-  <div class="window">
-    <div class="pane">
-      <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="불 켜진 방. 이불 덮은 낮은 상 위에 귤과 주전자가 있고, 옆에서 고양이가 자고 있다.">
-        <rect width="1000" height="800" fill="#f3b548"/>
-        <circle cx="500" cy="215" r="330" fill="#f8c965"/>
-        <circle cx="500" cy="215" r="205" fill="#fddc8c"/>
-        <rect y="560" width="1000" height="240" fill="#c9742f"/>
-        <path d="M0 640H1000M0 725H1000" stroke="#b56426" stroke-width="5"/>
-        <!-- 전등 -->
-        <path d="M500 0V130" stroke="#6b2731" stroke-width="7"/>
-        <path d="M400 215Q410 125 500 125T600 215Z" fill="#b8402f"/>
-        <ellipse cx="500" cy="216" rx="42" ry="18" fill="#fff6d8"/>
-        <!-- 책장 -->
-        <g>
-          <path d="M60 430H330" stroke="#8a4b2a" stroke-width="16"/>
-          <path d="M85 330h28v92H85z" fill="#2f5d62"/><path d="M116 348h22v74h-22z" fill="#b8402f"/>
-          <path d="M141 322h32v100h-32z" fill="#fff0d0"/><path d="M178 345l24-7 22 78-24 6z" fill="#567a45"/>
-          <path d="M258 385h48l-7 37h-34z" fill="#fff0d0"/>
-          <path d="M282 385q-34-20-30-58 30 14 30 58 0-50 32-68 6 44-32 68" fill="#567a45"/>
-        </g>
-        <!-- 걸린 목도리와 모자 -->
-        <path d="M700 320H930" stroke="#8a4b2a" stroke-width="14"/>
-        <path d="M735 320h50v190h-50z" fill="#2f5d62"/><path d="M735 440h50M735 465h50" stroke="#eaf2f5" stroke-width="9"/>
-        <path d="M740 510v20M752 510v20M764 510v20M776 510v20" stroke="#2f5d62" stroke-width="6"/>
-        <path d="M835 408q0-78 48-78t48 78z" fill="#b8402f"/><rect x="826" y="398" width="114" height="30" rx="15" fill="#fff0d0"/><circle cx="883" cy="326" r="19" fill="#fff0d0"/>
-        <!-- 이불 상 -->
-        <path d="M250 560H750Q800 690 850 735Q500 800 150 735Q205 690 250 560Z" fill="#8c2f3a"/>
-        <path d="M345 565Q315 690 280 755M500 565V771M655 565Q685 690 720 755M213 645Q500 690 787 645" stroke="#f3b548" stroke-width="8" fill="none"/>
-        <rect x="225" y="535" width="550" height="32" rx="14" fill="#8a4b2a"/>
-        <!-- 귤 바구니 -->
-        <g fill="#f0801f"><circle cx="335" cy="480" r="29"/><circle cx="390" cy="478" r="30"/><circle cx="363" cy="440" r="28"/></g>
-        <path d="M356 416q12-18 27-10-6 15-27 10" fill="#567a45"/>
-        <path d="M288 484H438Q428 536 398 536H328Q298 536 288 484Z" fill="#fff0d0"/>
-        <!-- 주전자 -->
-        <path d="M560 440q48-62 96 0" fill="none" stroke="#2f5d62" stroke-width="11"/>
-        <path d="M655 490q34 0 44-40" fill="none" stroke="#2f5d62" stroke-width="17"/>
-        <path d="M550 535q-22-88 58-88t58 88z" fill="#2f5d62"/><circle cx="608" cy="442" r="9" fill="#fff0d0"/>
-        <path class="steam" d="M704 432q-18-22 0-44t0-44" fill="none" stroke="#fff6d8" stroke-width="9" stroke-linecap="round"/>
-        <!-- 찻잔 -->
-        <path d="M472 497h58q0 38-20 38h-18q-20 0-20-38z" fill="#fff0d0"/>
-        <!-- 고양이 -->
-        <path d="M800 742q-8-92 82-92t88 92q-85 24-170 0z" fill="#fff0d0"/>
-        <path d="M873 651q44-6 72 28-34 26-72-28" fill="#d98b3e"/>
-        <path d="M784 700l3-44 25 17h22l25-17 3 44q-2 40-39 40t-39-40z" fill="#fff0d0"/>
-        <path d="M784 700l3-44 25 17q-6 22-28 27" fill="#d98b3e"/>
-        <path d="M798 703q8 8 16 0M832 703q8 8 16 0M819 716q4 5 8 0" fill="none" stroke="#3b161c" stroke-width="4" stroke-linecap="round"/>
-        <path d="M965 735q-45 32-112 10" fill="none" stroke="#d98b3e" stroke-width="20" stroke-linecap="round"/>
-      </svg>
-      <canvas id="frost" aria-hidden="true"></canvas>
-      <div class="bars"></div>
+<section class="story" id="top" aria-label="난로 피우기">
+  <div class="stage">
+    <div class="glow"></div>
+    <canvas id="stove" aria-hidden="true"></canvas>
+    <div class="lines">
+      <article class="line on"><h1>밖은 영하 3도<span>불씨는 하나</span></h1><p>식은 방에 난로가 하나 있어요. 천천히 내려가며 불을 피워 보세요.</p><a class="go" href="#snacks">간식부터 보기</a></article>
+      <article class="line"><h2>장작을 넣고<span>불을 키워요</span></h2><p>잔가지에 먼저 불을 붙이고, 굵은 장작은 그다음에. 급할수록 연기만 나거든요.</p></article>
+      <article class="line"><h2>주전자를<span>올려 두어요</span></h2><p>물 끓는 소리가 나기 시작하면 창문에 김이 서려요.</p></article>
+      <article class="line"><h2>고구마는<span>구석 자리에</span></h2><p>불이 세지 않은 가장자리에서 자주 굴려 가며 익혀요.</p></article>
+      <article class="line"><h2>이제 다들<span>모여 앉아요</span></h2><p>방석을 깔고 귤을 꺼내 두면 준비는 끝났어요.</p><a class="go" href="#snacks">간식 보기</a></article>
     </div>
-    <svg class="sill" viewBox="0 0 540 40" aria-hidden="true">
-      <rect y="18" width="540" height="22" rx="4" fill="#6f3a1f"/>
-      <path d="M6 26C6 8 60 6 110 10S220 3 290 9S420 4 470 8S534 10 534 26C510 34 490 24 450 25S380 33 340 27S230 24 190 28S90 24 60 28S14 34 6 26Z" fill="#eaf2f5"/>
-    </svg>
+    <div class="temp" aria-hidden="true"><b>−3℃</b><span>방 안 온도</span></div>
+    <ol class="steps">
+      <li><button type="button" aria-current="step"><i></i>불씨</button></li>
+      <li><button type="button"><i></i>장작</button></li>
+      <li><button type="button"><i></i>주전자</button></li>
+      <li><button type="button"><i></i>고구마</button></li>
+      <li><button type="button"><i></i>방석</button></li>
+    </ol>
   </div>
-  <svg class="drift" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q180 0 420 38T860 30T1200 45V80H0Z" fill="#eaf2f5"/></svg>
 </section>
 
-<section class="kitchen">
-  <h2>부엌에서 몸부터 녹여요</h2>
-  <p>재료 한두 가지면 되는 겨울 간식 세 가지예요.</p>
-  <ul class="shelf">
-    <li>
-      <div class="thing"><svg viewBox="0 0 240 200" aria-hidden="true">
-        <path d="M8 200Q0 150 60 128T190 122Q240 136 228 172T170 200Z" fill="#7b2b45"/>
-        <path d="M62 142Q120 112 182 134Q204 150 172 164Q112 184 72 170Q42 158 62 142Z" fill="#f79a2e"/>
-        <path d="M84 152q30-14 62-6M104 166q28 0 48-10" stroke="#fdd06a" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <path d="M92 102q-14-18 0-36t0-36M140 98q-14-18 0-36t0-36" stroke="#fff6d8" stroke-width="8" fill="none" stroke-linecap="round"/>
-      </svg></div>
-      <h3>군고구마</h3>
-      <p>씻어서 물기를 닦고 에어프라이어 180도에 40분. 20분쯤에 한 번 뒤집고, 젓가락이 쑥 들어가면 다 익은 거예요.</p>
-    </li>
-    <li>
-      <div class="thing"><svg viewBox="0 0 240 200" aria-hidden="true">
-        <path d="M168 106q52-4 48 34t-56 34" fill="none" stroke="#fff6e2" stroke-width="15"/>
-        <path d="M30 86H180V150Q180 200 134 200H76Q30 200 30 150Z" fill="#fff6e2"/>
-        <ellipse cx="105" cy="86" rx="75" ry="20" fill="#e58a1c"/>
-        <circle cx="86" cy="84" r="15" fill="#fbe07f"/><circle cx="122" cy="90" r="12" fill="#fbe07f"/>
-        <path d="M82 52q-12-14 0-26t0-22M124 52q-12-14 0-26t0-22" stroke="#fff6d8" stroke-width="8" fill="none" stroke-linecap="round"/>
-      </svg></div>
-      <h3>유자차</h3>
-      <p>유자청 두 큰술에 뜨거운 물 200ml. 끓인 물을 1~2분 식혀서 부으면 향이 더 오래 남아요.</p>
-    </li>
-    <li>
-      <div class="thing"><svg viewBox="0 0 240 200" aria-hidden="true">
-        <path d="M8 96H232Q226 200 150 200H90Q14 200 8 96Z" fill="#2f5d62"/>
-        <ellipse cx="120" cy="96" rx="112" ry="30" fill="#24494d"/>
-        <ellipse cx="120" cy="99" rx="98" ry="23" fill="#7a2c36"/>
-        <circle cx="86" cy="96" r="15" fill="#fff6e2"/><circle cx="124" cy="106" r="15" fill="#fff6e2"/><circle cx="154" cy="92" r="15" fill="#fff6e2"/>
-      </svg></div>
-      <h3>단팥죽</h3>
-      <p>팥앙금 200g을 물 300ml에 풀어 약불에서 저어요. 끓으면 새알심을 넣고, 동동 떠오르면 1분만 더.</p>
-    </li>
-  </ul>
+<section class="snacks" id="snacks">
+  <h2>난로 곁의 간식</h2>
+  <p class="intro">집에 난로가 없어도 만들 수 있게 적어 두었어요.</p>
+  <div class="bench">
+    <div class="menu">
+      <div><h3><button type="button" aria-expanded="true" aria-controls="m0">군고구마 <small>40분</small></button></h3><p id="m0">씻어서 물기를 닦고 에어프라이어 180도에 40분. 20분쯤에 한 번 뒤집고, 젓가락이 쑥 들어가면 다 익은 거예요.</p></div>
+      <div><h3><button type="button" aria-expanded="false" aria-controls="m1">유자차 <small>5분</small></button></h3><p id="m1">유자청 두 큰술에 뜨거운 물 200ml. 끓인 물을 1~2분 식혀서 부으면 향이 더 오래 남아요.</p></div>
+      <div><h3><button type="button" aria-expanded="false" aria-controls="m2">단팥죽 <small>15분</small></button></h3><p id="m2">팥앙금 200g을 물 300ml에 풀어 약불에서 저어요. 끓으면 새알심을 넣고, 동동 떠오르면 1분만 더.</p></div>
+      <div><h3><button type="button" aria-expanded="false" aria-controls="m3">귤 <small>바로</small></button></h3><p id="m3">손으로 살살 굴려 주면 껍질이 잘 벗겨져요. 상자째 샀다면 무른 것부터 골라 드세요.</p></div>
+    </div>
+    <div class="viewer"><canvas id="snack" aria-hidden="true"></canvas><p>옆으로 끌면 돌아가요</p></div>
+  </div>
 </section>
 
-<section class="floor">
-  <h2>아랫목에 귤을 두었어요</h2>
-  <p class="lead">하나 까 보세요. 오늘 밤 해볼 만한 일이 들어 있어요.</p>
+<section class="tonight" id="tonight">
+  <h2>귤 하나에 할 일 하나</h2>
+  <p class="intro">하나 까 보세요. 오늘 밤 해볼 만한 일이 들어 있어요.</p>
   <div class="basket"></div>
   <p class="note" aria-live="polite">어느 것부터 깔까요?</p>
-  <footer>감기 조심하고, 따뜻하게 지내세요.</footer>
 </section>
 </main>
+<footer>
+  <p>진짜 난로를 피울 때는 창문을 조금 열어 자주 환기하고, 일산화탄소 경보기를 켜 두세요.</p>
+  <p>이 페이지의 난로와 간식은 코드로 직접 만든 그림이에요. 3D는 Three.js(MIT), 글꼴은 IBM Plex Sans KR(OFL)을 씁니다.</p>
+</footer>
 
 <script>
+/* 스크롤 단계: 3D가 없어도 동작 */
+const story = document.querySelector('.story'), stage = document.querySelector('.stage');
+const lines = [...document.querySelectorAll('.line')], steps = [...document.querySelectorAll('.steps button')];
+const tempText = document.querySelector('.temp b');
+const LAST = lines.length - 1;
+window.scene = { p: 0, snack: 0 };
+const range = () => story.offsetHeight - innerHeight;
+function onScroll() {
+  const p = Math.min(1, Math.max(0, (scrollY - story.offsetTop) / range())) * LAST;
+  scene.p = p;
+  const now = Math.round(p);
+  lines.forEach((l, i) => l.classList.toggle('on', i === now));
+  steps.forEach((s, i) => {
+    i === now ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current');
+    s.style.setProperty('--fill', Math.min(1, Math.max(0, p - i + .5)));
+  });
+  stage.style.setProperty('--heat', p / LAST);
+  const t = Math.round(-3 + 25 * p / LAST);
+  tempText.textContent = (t < 0 ? '−' + -t : t) + '℃';
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+steps.forEach((s, i) => s.addEventListener('click', () =>
+  scrollTo({ top: story.offsetTop + range() * i / LAST, behavior: calm.matches ? 'auto' : 'smooth' })));
 
-/* 성에 */
-const frost = document.getElementById('frost');
-const fx = frost.getContext('2d');
-const meltButton = document.querySelector('.melt');
-let last = null;
-
-function crystal(x, y, len, angle, depth) {
-  const ex = x + Math.cos(angle) * len, ey = y + Math.sin(angle) * len;
-  fx.beginPath(); fx.moveTo(x, y); fx.lineTo(ex, ey); fx.stroke();
-  if (!depth) return;
-  for (let t = .3; t < 1; t += .22) {
-    const bx = x + (ex - x) * t, by = y + (ey - y) * t;
-    for (const side of [-1, 1]) crystal(bx, by, len * .38 * (1.2 - t), angle + side * Math.PI / 3, depth - 1);
-  }
+/* 간식 목록 */
+const items = [...document.querySelectorAll('.menu button')];
+function pick(n) {
+  scene.snack = n;
+  items.forEach((b, i) => {
+    b.setAttribute('aria-expanded', i === n);
+    document.getElementById('m' + i).hidden = i !== n;
+  });
 }
-function drawFrost() {
-  const w = frost.clientWidth, h = frost.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
-  frost.width = w * d; frost.height = h * d;
-  fx.scale(d, d);
-  fx.fillStyle = 'rgba(196,217,226,.93)';
-  fx.fillRect(0, 0, w, h);
-  fx.strokeStyle = 'rgba(255,255,255,.6)';
-  for (let i = 0; i < 70; i++) {
-    fx.lineWidth = .6 + Math.random();
-    const edge = i % 4, r = Math.random();
-    const x = edge === 0 ? 0 : edge === 1 ? w : r * w;
-    const y = edge === 2 ? 0 : edge === 3 ? h : r * h;
-    const inward = Math.atan2(h / 2 - y, w / 2 - x) + (Math.random() - .5);
-    crystal(x, y, w * (.1 + Math.random() * .2), inward, 2);
-  }
-  // 이미 누군가 닦아 둔 자리
-  wipe(w * .34, h * .6, w * .68, h * .52);
-  wipe(w * .36, h * .7, w * .66, h * .64);
-  last = null;
-}
-function wipe(x0, y0, x1, y1) {
-  const r = Math.max(26, frost.clientWidth * .065);
-  fx.save();
-  fx.globalCompositeOperation = 'destination-out';
-  fx.lineCap = 'round';
-  for (const [size, alpha] of [[2.3, .25], [1.9, .5], [1.5, 1]]) {
-    fx.strokeStyle = `rgba(0,0,0,${alpha})`;
-    fx.lineWidth = r * size;
-    fx.beginPath(); fx.moveTo(x0, y0); fx.lineTo(x1 + .01, y1); fx.stroke();
-  }
-  fx.restore();
-}
-function rub(e) {
-  const b = frost.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-  wipe(last ? last.x : x, last ? last.y : y, x, y);
-  last = { x, y };
-}
-frost.addEventListener('pointerdown', e => { last = null; rub(e); });
-frost.addEventListener('pointermove', rub);
-frost.addEventListener('pointerleave', () => last = null);
-meltButton.addEventListener('click', () => {
-  if (frost.classList.contains('gone')) {
-    drawFrost();
-    frost.classList.remove('gone');
-    meltButton.textContent = '성에 모두 녹이기';
-  } else {
-    frost.classList.add('gone');
-    meltButton.textContent = '다시 성에 끼우기';
-  }
-});
-
-/* 눈 */
-const snow = document.getElementById('snow');
-const sx = snow.getContext('2d');
-let flakes = [], W = 0, H = 0, visible = true, raf = 0;
-function sizeSnow() {
-  const d = Math.min(devicePixelRatio || 1, 2);
-  W = snow.clientWidth; H = snow.clientHeight;
-  snow.width = W * d; snow.height = H * d;
-  sx.setTransform(d, 0, 0, d, 0, 0);
-  flakes = Array.from({ length: Math.min(110, W / 11) }, () => ({
-    x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3, p: Math.random() * 6
-  }));
-  paintSnow();
-}
-function paintSnow() {
-  sx.clearRect(0, 0, W, H);
-  sx.fillStyle = 'rgba(234,242,245,.4)';
-  for (const f of flakes) { sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill(); }
-}
-function tick(t) {
-  for (const f of flakes) {
-    f.y += .2 + f.r * .22;
-    f.x += Math.sin(t / 1800 + f.p) * .25;
-    if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-  }
-  paintSnow();
-  raf = requestAnimationFrame(tick);
-}
-function runSnow() {
-  cancelAnimationFrame(raf);
-  if (visible && !calm.matches) raf = requestAnimationFrame(tick);
-}
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; runSnow(); }).observe(snow);
-calm.addEventListener('change', runSnow);
-
-// 모바일 주소창 때문에 높이만 바뀔 때는 다시 그리지 않음
-let width = 0;
-function fit() {
-  if (innerWidth === width) return;
-  width = innerWidth;
-  sizeSnow(); drawFrost();
-}
-addEventListener('resize', fit);
-fit();
+items.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+pick(0);
 
 /* 귤 */
 const ideas = [
@@ -388,13 +273,12 @@ const petals = Array.from({ length: 5 }, (_, i) => `<ellipse cx="60" cy="24" rx=
 const segments = Array.from({ length: 8 }, (_, i) => `<path d="M60 58Q47 42 52 33Q60 27 68 33Q73 42 60 58Z" transform="rotate(${i * 45} 60 60)"/>`).join('');
 ideas.forEach((idea, i) => {
   const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'gyul';
+  b.type = 'button'; b.className = 'gyul';
   b.setAttribute('aria-label', `${i + 1}번째 귤 까기`);
   b.setAttribute('aria-pressed', 'false');
   b.innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true">
-    <g class="whole"><ellipse cx="60" cy="65" rx="46" ry="41" fill="#f0801f"/><path d="M28 54q8-16 24-19" stroke="#fbb25a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60 28q14-20 32-13-8 20-32 13" fill="#7fa25c"/><circle cx="60" cy="29" r="4" fill="#567a45"/></g>
-    <g class="inside"><g fill="#f0801f">${petals}</g><circle cx="60" cy="60" r="33" fill="#ffe3b0"/><g fill="#f99a2f">${segments}</g></g></svg>`;
+    <g class="whole"><ellipse cx="60" cy="65" rx="46" ry="41" fill="#f0751f"/><path d="M28 54q8-16 24-19" stroke="#ffb85f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60 28q14-20 32-13-8 20-32 13" fill="#6f9150"/><circle cx="60" cy="29" r="4" fill="#4b6b3b"/></g>
+    <g class="inside"><g fill="#f0751f">${petals}</g><circle cx="60" cy="60" r="33" fill="#ffe3b0"/><g fill="#f99a2f">${segments}</g></g></svg>`;
   b.addEventListener('click', () => {
     basket.querySelectorAll('.gyul').forEach(g => g.setAttribute('aria-pressed', g === b));
     b.classList.add('open');
@@ -403,6 +287,280 @@ ideas.forEach((idea, i) => {
   });
   basket.append(b);
 });
+// 3D를 못 불러오면 뷰어를 숨김
+const giveUp = setTimeout(() => document.documentElement.classList.add('no3d'), 12000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const { sin, cos, PI } = Math;
+const mix = THREE.MathUtils.lerp, ease = (x, a, b) => THREE.MathUtils.smoothstep(x, a, b);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const mat = (color, roughness = .6, metalness = 0, more) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });
+const lathe = (pts, m) => new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(p => new THREE.Vector2(...p))).getPoints(48), 64), m);
+const tube = (pts, r, m) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, r, 14), m);
+const put = (o, x, y, z) => (o.position.set(x, y, z), o);
+const ball = (r, m) => new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), m);
+const cyl = (a, b, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, 48), m);
+
+const puff = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, '#fff'); g.addColorStop(.4, 'rgba(255,255,255,.4)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+
+/* 김: 위로 오르며 퍼지는 연기 */
+function steam(n, height, size) {
+  const g = new THREE.Group();
+  for (let i = 0; i < n; i++) g.add(new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: '#ffe9d2', transparent: true, depthWrite: false })));
+  g.update = (t, k) => g.children.forEach((s, i) => {
+    const a = (t * .22 + i / n) % 1;
+    s.position.set(sin(a * 5 + i) * .1 * a, a * height, 0);
+    s.scale.setScalar(size * (.35 + a));
+    s.material.opacity = sin(a * PI) * .2 * k;
+  });
+  return g;
+}
+
+/* 물건들 */
+function makeTangerine() {
+  const g = new THREE.Group(), b = ball(.5, mat('#f0701a', .5));
+  b.scale.y = .84;
+  const leaf = ball(.17, mat('#55773a', .6)); leaf.scale.set(1.1, .13, .55); leaf.rotation.z = .35;
+  g.add(b, put(cyl(.035, .05, .09, mat('#4b5d2c')), 0, .43, 0), put(leaf, .18, .49, 0));
+  return g;
+}
+function makePotato(cut) {
+  const g = new THREE.Group(), geo = new THREE.SphereGeometry(1, 180, 120), pos = geo.attributes.position;
+  const col = [], skin = new THREE.Color('#5c2f3a'), char = new THREE.Color('#38201f'), flesh = new THREE.Color('#ffa52b'), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const v = new THREE.Vector3().fromBufferAttribute(pos, i);
+    const bump = (sin(v.x * 7 + v.z * 3) * sin(v.y * 4 + v.x * 3) + sin(v.x * 17 + v.y * 5) * .4) * .014;
+    c.copy(skin).lerp(char, THREE.MathUtils.clamp(.35 + bump * 12, 0, 1));
+    let s = 1 + bump;
+    if (cut) { // 윗면이 갈라져 속이 보이는 자리
+      const open = 1 - ease(Math.hypot(v.x / .72, v.z / .42), .82, 1);
+      if (v.y > 0) { s -= open * .16; c.lerp(flesh, ease(open, .35, .75)); s += open * sin(v.x * 15 + v.z * 5) * .008; }
+    }
+    col.push(c.r, c.g, c.b);
+    const thin = 1 - Math.abs(v.x) ** 3 * .3;
+    pos.setXYZ(i, v.x * 1.25 * s, v.y * .52 * s * thin + v.x * v.x * .07, v.z * .54 * s * thin);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  g.add(new THREE.Mesh(geo, mat('#fff', .75, 0, { vertexColors: true })));
+  return g;
+}
+function makeKettle() { // 양은 주전자
+  const g = new THREE.Group(), gold = mat('#e2ae48', .27, .95), dark = mat('#1c1310', .5);
+  g.add(lathe([[0, 0], [.42, .0], [.5, .1], [.5, .26], [.4, .46], [.24, .56]], gold));
+  g.add(lathe([[.27, .55], [.24, .6], [.1, .66], [0, .67]], gold), put(ball(.055, dark), 0, .71, 0));
+  g.add(tube([V(.42, .2, 0), V(.62, .3, 0), V(.7, .5, 0), V(.82, .58, 0)], .058, gold));
+  g.add(tube([V(-.34, .46, 0), V(-.38, .82, 0), V(0, 1.04, 0), V(.38, .82, 0), V(.34, .46, 0)], .026, gold));
+  g.add(tube([V(-.2, .985, 0), V(0, 1.04, 0), V(.2, .985, 0)], .05, dark));
+  return g;
+}
+function makeTea() {
+  const g = new THREE.Group(), clay = mat('#efe2cf', .35, 0, { side: THREE.DoubleSide });
+  g.add(lathe([[0, 0], [.5, 0], [.68, .12], [.72, .6], [.74, 1.2], [.68, 1.2], [.66, .9]], clay));
+  g.add(tube([V(.68, .98, 0), V(1.08, .95, 0), V(1.1, .45, 0), V(.68, .3, 0)], .075, clay));
+  g.add(put(cyl(.675, .675, .03, mat('#e88a12', .12)), 0, 1.06, 0));
+  for (let i = 0; i < 3; i++) { // 유자 조각
+    const y = new THREE.Group(), a = i * 2.1;
+    y.add(cyl(.19, .19, .035, mat('#ffd23e', .4)), put(cyl(.155, .155, .037, mat('#fff0b0', .5)), 0, .002, 0));
+    for (let k = 0; k < 7; k++) { const s = ball(.045, mat('#ffc52e', .3)); s.scale.set(1.2, .3, .7); s.rotation.y = -k * PI * 2 / 7; y.add(put(s, cos(k * PI * 2 / 7) * .09, .018, sin(k * PI * 2 / 7) * .09)); }
+    g.add(put(y, cos(a) * .32, 1.085, sin(a) * .32));
+  }
+  return g;
+}
+function makePorridge() {
+  const g = new THREE.Group();
+  g.add(lathe([[0, 0], [.42, 0], [.45, .12], [.85, .4], [1.08, .85], [1.0, .86], [.95, .7]], mat('#27474a', .3, .1, { side: THREE.DoubleSide })));
+  g.add(put(cyl(.99, .97, .04, mat('#4d1a1c', .28)), 0, .72, 0));
+  [[-.3, .15], [.12, -.28], [.3, .25], [-.1, .45], [-.45, -.3]].forEach(([x, z]) => g.add(put(ball(.155, mat('#fff3e2', .35)), x, .76, z)));
+  return g;
+}
+
+const roundRect = (S, w, h, r) => {
+  const s = new S(), x = w / 2, y = h / 2;
+  s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y);
+  s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+  return s;
+};
+function frame(w, h, iw, ih, depth, m) {
+  const s = roundRect(THREE.Shape, w, h, .12); s.holes.push(roundRect(THREE.Path, iw, ih, .06));
+  return new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth, bevelSize: .018, bevelThickness: .018, bevelSegments: 3 }), m);
+}
+const fire = new THREE.ShaderMaterial({
+  uniforms: { t: { value: 0 }, k: { value: 0 } },
+  vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `varying vec2 u;uniform float t,k;
+    float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    float fb(vec2 p){return n(p)*.55+n(p*2.1)*.3+n(p*4.3)*.15;}
+    void main(){
+      vec2 p=vec2(u.x*5.,u.y*2.6-t*1.5);
+      float x=abs(u.x-.5)*2.;
+      float top=k*(.98-x*x*.6);
+      float f=smoothstep(.0,.55,top-u.y+(fb(p)-.5)*1.05*min(1.,k+.2));
+      float bed=smoothstep(.72,.2,u.y+(fb(u*9.+t*.1)-.5)*.4)*(.55+.45*k);
+      f=max(f*smoothstep(.08,.4,k)*.93,bed*(.95-.3*k));
+      vec3 c=mix(vec3(.025,.008,.004),vec3(.85,.13,.01),smoothstep(0.,.35,f));
+      c=mix(c,vec3(1.,.46,.06),smoothstep(.3,.7,f));
+      c=mix(c,vec3(1.,.87,.5),smoothstep(.8,1.05,f));
+      gl_FragColor=vec4(c,1.);}`
+});
+
+function makeStove() {
+  const g = new THREE.Group(), iron = mat('#2a2422', .42, .75), edge = mat('#4a3d36', .32, .9), brass = mat('#c98a3c', .3, .95);
+  g.add(lathe([[0, .38], [.62, .38], [.86, .55], [1, .98], [.95, 1.42], [.8, 1.72], [.8, 1.8]], iron));
+  g.add(put(cyl(1.13, 1.08, .09, edge), 0, 1.85, 0));
+  for (const [r, y] of [[.875, .56], [.84, 1.68]]) { const o = new THREE.Mesh(new THREE.TorusGeometry(r, .035, 12, 80), edge); o.rotation.x = PI / 2; g.add(put(o, 0, y, 0)); }
+  for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2, x = cos(a), z = sin(a); g.add(tube([V(x * .6, .55, z * .6), V(x * .8, .32, z * .8), V(x * .84, .05, z * .84)], .07, edge)); }
+  g.add(put(cyl(.2, .2, 6, iron), 0, 4.8, -.62), put(cyl(.25, .27, .1, edge), 0, 1.93, -.62), put(cyl(.23, .23, .08, edge), 0, 3.5, -.62));
+  g.add(put(frame(1.06, .86, .84, .64, .42, iron), 0, 1.03, .8));
+  g.add(put(new THREE.Mesh(new THREE.PlaneGeometry(.86, .66), fire), 0, 1.03, 1.015));
+  const bark = mat('#1c0f0a', 1);
+  for (const [x, y, z, r] of [[0, .775, 1.1, 0], [.02, .8, 1.19, .06], [-.02, .89, 1.12, -.16]]) { const l = cyl(.055, .06, .7, bark); l.rotation.z = PI / 2 + r; g.add(put(l, x, y, z)); }
+  const door = put(new THREE.Group(), -.53, 1.03, 1.25);
+  door.add(put(frame(1.02, .82, .72, .5, .05, edge), .53, 0, 0));
+  for (let i = -2; i <= 2; i++) door.add(put(cyl(.018, .018, .54, edge), .53 + i * .13, 0, .025));
+  door.add(put(ball(.055, brass), .98, 0, .12), put(cyl(.03, .03, .16, brass), 0, .22, .03), put(cyl(.03, .03, .16, brass), 0, -.22, .03));
+  g.add(door); g.door = door;
+  return g;
+}
+
+/* 캔버스마다 하나씩: 화면에 보일 때만 그림 */
+function view(canvas, fov, draw) {
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const world = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, .1, 60);
+  const pm = new THREE.PMREMGenerator(renderer);
+  world.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  const v = { renderer, world, camera, w: 0, h: 0 };
+  new ResizeObserver(() => {
+    v.w = canvas.clientWidth; v.h = canvas.clientHeight;
+    if (!v.w || !v.h) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    renderer.setSize(v.w, v.h, false);
+    camera.aspect = v.w / v.h; camera.updateProjectionMatrix();
+    v.resize?.();
+  }).observe(canvas);
+  let before = 0;
+  const loop = ms => {
+    const t = ms / 1000, dt = Math.min(.05, t - before); before = t;
+    if (v.w && v.h) { draw(v, calm.matches ? 0 : t, dt); renderer.render(world, camera); }
+  };
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? loop : null)).observe(canvas);
+  return v;
+}
+
+/* 난로 장면 */
+function startStove() {
+  const stove = makeStove(), kettle = makeKettle(), hearth = new THREE.Group(), seats = new THREE.Group();
+  const potatoes = [[.68, .32, .9], [.78, -.12, .5]].map(([x, z, r]) => { const p = makePotato(); p.scale.setScalar(.21); p.rotation.y = r; p.home = V(x, 2.0, z); return p; });
+  kettle.rotation.y = .5;
+  const stone = ['#3a302b', '#443832', '#322925'].map(c => mat(c, .9));
+  hearth.add(put(cyl(1.62, 1.62, .1, stone[2]), 0, -.05, 0));
+  for (let i = 0; i < 20; i++) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .16, .34), stone[i * 7 % 3]), a = i / 20 * PI * 2;
+    b.rotation.y = -a + PI / 2; hearth.add(put(b, cos(a) * 1.7, -.03, sin(a) * 1.7));
+  }
+  const cloth = ['#8c2f2a', '#c98a2c', '#2f5557', '#7a4a63'];
+  [[.12, 2.75], [.82, 2.85], [2.05, 2.8], [2.9, 2.75]].forEach(([a, r], i) => {
+    const c = new THREE.Group(), pad = lathe([[0, -.1], [.5, -.1], [.62, 0], [.5, .1], [.08, .07], [0, .04]], mat(cloth[i], .95));
+    c.add(pad, put(ball(.05, mat('#f0dcc0', .8)), 0, .06, 0));
+    c.home = V(cos(a) * r, 0, sin(a) * r); seats.add(c);
+  });
+  const bowl = new THREE.Group();
+  bowl.add(lathe([[0, 0], [.2, 0], [.42, .2], [.46, .3], [.4, .28]], mat('#d9c7ae', .5, 0, { side: THREE.DoubleSide })));
+  [[-.16, .28, .05], [.16, .28, .08], [0, .28, -.18], [0, .5, 0]].forEach(p => { const o = makeTangerine(); o.scale.setScalar(.32); bowl.add(put(o, ...p)); });
+  bowl.home = V(.45, -.08, 2.15); seats.add(bowl);
+
+  const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: puff, color: '#ff5a14', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  floorGlow.rotation.x = -PI / 2; floorGlow.position.set(0, -.11, .8);
+  const light = put(new THREE.PointLight('#ff7a2a', 0, 14, 1.6), 0, 1.0, 2.1);
+  const rimL = put(new THREE.PointLight('#ff8a3c', 14, 12), -3, 3, -2), rimR = put(new THREE.PointLight('#ffb070', 10, 12), 3.2, 2.4, -1.4);
+  const vapor = steam(12, 1.3, .55);
+
+  const N = 90, seeds = Array.from({ length: N }, () => [Math.random(), Math.random(), Math.random()]);
+  const sparkGeo = new THREE.BufferGeometry(); sparkGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ map: puff, color: '#ffa04a', size: .065, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  sparks.frustumCulled = false;
+
+  // 단계별 카메라: 방위각, 높이, 거리, 바라보는 높이
+  const shots = [[.5, 1.7, 7.6, 1.5], [.06, 1.7, 6.4, 1.2], [-.3, 3.1, 6.1, 1.9], [.62, 3.5, 5.6, 1.85], [.12, 4.2, 9.6, 1.1]];
+  let p = scene.p, mx = 0, my = 0, px = 0, py = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; } });
+
+  const v = view(document.getElementById('stove'), 34, (v, t, dt) => {
+    p = calm.matches ? scene.p : mix(p, scene.p, 1 - Math.exp(-dt * 6));
+    mx = mix(mx, px, .05); my = mix(my, py, .05);
+    const i = Math.min(3, Math.floor(p)), f = ease(p - i, 0, 1), s = shots[i].map((a, k) => mix(a, shots[i + 1][k], f));
+    const az = s[0] + mx * .25, far = v.w < 801 ? Math.max(1.2, 1.05 / Math.max(.5, v.camera.aspect * 1.25)) : Math.max(1, 1.45 / v.camera.aspect);
+    v.camera.position.set(sin(az) * s[2] * far, s[1] + my * .4, cos(az) * s[2] * far);
+    v.camera.lookAt(0, s[3], 0);
+
+    const heat = .07 + .93 * ease(p, .15, 1.1), flick = 1 + (sin(t * 11) + sin(t * 17.3) + sin(t * 5.1)) * .05;
+    fire.uniforms.t.value = t + 3; fire.uniforms.k.value = heat;
+    light.intensity = mix(46, 20, ease(p, 3.1, 3.8)) * heat * flick;
+    light.position.y = mix(1, 1.9, ease(p, 3.1, 3.8));
+    rimL.intensity = 5 + 12 * heat; rimR.intensity = 4 + 10 * heat;
+    v.world.environmentIntensity = .22 + .16 * heat;
+    floorGlow.material.opacity = .5 * heat * flick;
+    stove.door.rotation.y = -1.8 * ease(p, .3, .9) * (1 - ease(p, 1.4, 1.95));
+
+    const k = ease(p, 1.25, 1.9);
+    kettle.visible = k > 0; kettle.position.set(-.3, 1.9 + (1 - k) * 2.8, .22);
+    vapor.position.set(-.3 + .82 * cos(.5), 2.52, .22 - .82 * sin(.5)); vapor.update(t, ease(p, 1.8, 2.2));
+    potatoes.forEach((o, n) => { const q = ease(p, 2.25 + n * .15, 2.75 + n * .15); o.visible = q > 0; o.position.copy(o.home); o.position.y += (1 - q) * 2.6; o.rotation.x = (1 - q) * 3; });
+    seats.children.forEach((o, n) => { const q = ease(p, 3.15 + n * .1, 3.5 + n * .1); o.visible = q > 0; o.position.copy(o.home).multiplyScalar(1 + (1 - q) * .8); o.position.y = o.home.y; o.scale.setScalar(.6 + .4 * q); });
+
+    const a = sparkGeo.attributes.position;
+    seeds.forEach(([x, y, z], n) => { const r = (y + t * (.03 + z * .05)) % 1; a.setXYZ(n, (x - .5) * 7 + sin(t * .5 + n) * .2, r * 5, (z - .5) * 5); });
+    a.needsUpdate = true; sparks.material.opacity = .15 + .7 * heat;
+  });
+  v.resize = () => {
+    const small = v.w < 801;
+    v.camera.setViewOffset(v.w, v.h, small ? 0 : -v.w * .19, small ? -v.h * .13 : 0, v.w, v.h);
+  };
+  v.world.add(stove, kettle, ...potatoes, hearth, seats, floorGlow, light, rimL, rimR, vapor, sparks);
+}
+
+/* 간식 뷰어 */
+function startSnack() {
+  const canvas = document.getElementById('snack'), table = new THREE.Group();
+  const potato = makePotato(true), tea = makeTea(), porridge = makePorridge(), gyul = new THREE.Group();
+  potato.position.y = .5; potato.rotation.x = .25;
+  [[-.45, .42, .1, 0], [.5, .42, .3, 2], [.05, .42, -.6, 4]].forEach(([x, y, z, r]) => { const o = makeTangerine(); o.rotation.y = r; gyul.add(put(o, x, y, z)); });
+  const things = [potato, tea, porridge, gyul].map(o => { const g = new THREE.Group(); g.add(o); table.add(g); return g; });
+  const vapor = steam(12, 1.5, .8);
+  let spin = .5, speed = .25, grab = null, shown = [1, 0, 0, 0];
+  canvas.addEventListener('pointerdown', e => { grab = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (grab !== null) { spin += (e.clientX - grab) * .01; grab = e.clientX; } });
+  for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => grab = null);
+  const v = view(canvas, 30, (v, t, dt) => {
+    if (grab === null && !calm.matches) spin += speed * dt;
+    table.rotation.y = spin;
+    things.forEach((g, i) => {
+      shown[i] = calm.matches ? +(i === scene.snack) : mix(shown[i], +(i === scene.snack), 1 - Math.exp(-dt * 9));
+      g.visible = shown[i] > .02; g.scale.setScalar(Math.max(.001, shown[i]));
+    });
+    vapor.position.y = [.95, 1.15, .9, 0][scene.snack]; vapor.update(t, scene.snack === 3 ? 0 : 1);
+    const d = Math.max(6.2, 6.8 / v.camera.aspect);
+    v.camera.position.set(0, d * .38, d * .92); v.camera.lookAt(0, .55, 0);
+  });
+  v.world.environmentIntensity = .4;
+  const board = cyl(1.5, 1.45, .12, mat('#2c1a11', .75));
+  v.world.add(table, vapor, put(board, 0, -.07, 0), put(new THREE.PointLight('#ff8a3c', 26, 12), -2.6, 2.6, 1.6), put(new THREE.PointLight('#ffd2a0', 22, 12), 2.4, 3.2, 2.2), put(new THREE.PointLight('#ff5a14', 24, 10), 0, 1.4, -2.8));
+}
+
+try { startStove(); startSnack(); clearTimeout(giveUp); document.documentElement.classList.remove('no3d'); }
+catch (e) { document.documentElement.classList.add('no3d'); console.warn('3D를 표시할 수 없습니다.', e); }
 </script>
 </body>
 </html>

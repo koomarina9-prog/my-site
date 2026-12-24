@@ -1,2 +1,2 @@
 # my-site
-github pages 배
+github pages 배포

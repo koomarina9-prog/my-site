@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아랫목 | 따뜻한 겨울</title>
+<meta name="description" content="성에 낀 창문을 닦고 들어와, 부엌을 지나 아랫목에서 쉬어 가는 겨울 페이지.">
+<meta name="theme-color" content="#1d3b50">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='13' fill='%23f0801f'/><path d='M16 6q6-6 10-3-3 6-10 3' fill='%23567a45'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #1d3b50;
+  --snow: #eaf2f5;
+  --yuzu: #f5c24c;
+  --tangerine: #f0801f;
+  --redbean: #6b2731;
+  --wood: #8a4b2a;
+  --ink: #3b161c;
+  --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--redbean);
+  color: var(--ink);
+  font: 1.0625rem/1.75 var(--body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, button { font-family: var(--display); font-weight: 400; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.2; }
+button { font-size: 1.125rem; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* 창밖 */
+.outside {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: 3rem var(--gutter) 7rem;
+  background: var(--night);
+  color: var(--snow);
+  overflow: hidden;
+}
+.outside > * { position: relative; }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.outside h1 { font-size: clamp(2.75rem, 6vw, 5.25rem); line-height: 1.15; }
+.outside p { max-width: 24em; margin: 1.5rem 0 2rem; font-size: 1.1875rem; }
+.melt {
+  padding: .7rem 1.4rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--yuzu);
+  color: var(--ink);
+}
+.melt:hover { background: #ffd673; }
+.melt:focus-visible { outline-color: var(--snow); }
+
+.window { width: 100%; max-width: calc((100svh - 11rem) * 1.25); min-width: min(100%, 20rem); justify-self: center; }
+.pane {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  border: clamp(10px, 1.4vw, 18px) solid var(--wood);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 110px 10px rgb(245 194 76 / .3);
+}
+.pane > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#frost { touch-action: pan-y; cursor: grab; transition: opacity 1.4s; }
+#frost.gone { opacity: 0; }
+.bars { pointer-events: none; }
+.bars::before, .bars::after { content: ""; position: absolute; background: var(--wood); }
+.bars::before { left: 50%; top: 0; bottom: 0; width: clamp(7px, 1vw, 12px); transform: translateX(-50%); }
+.bars::after { top: 38%; left: 0; right: 0; height: clamp(7px, 1vw, 12px); }
+.sill { display: block; width: 108%; margin: -14px -4% 0; position: relative; }
+.steam { animation: steam 4s ease-in-out infinite alternate; }
+@keyframes steam { from { transform: translateY(5px); opacity: .45; } to { transform: translateY(-5px); opacity: .9; } }
+
+.drift { position: absolute; left: 0; bottom: -1px; width: 100%; height: 5rem; }
+
+/* 부엌 */
+.kitchen { background: var(--yuzu); padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
+.kitchen > p, .floor > .lead { max-width: 34em; margin-top: 1rem; font-size: 1.1875rem; }
+.shelf {
+  list-style: none;
+  padding: 0;
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shelf li { padding-right: clamp(1.25rem, 3vw, 3rem); }
+.shelf .thing {
+  display: flex;
+  align-items: flex-end;
+  height: 13rem;
+  margin-right: calc(-1 * clamp(1.25rem, 3vw, 3rem));
+  border-bottom: 16px solid var(--wood);
+}
+.shelf li:last-child, .shelf li:last-child .thing { padding-right: 0; margin-right: 0; }
+.thing svg { height: 100%; width: auto; max-width: 90%; display: block; }
+.shelf h3 { font-size: 1.75rem; margin: 1.5rem 0 .5rem; }
+
+/* 아랫목 */
+.floor { background: var(--redbean); color: #ffeed2; padding: clamp(4rem, 9vw, 8rem) var(--gutter) 4rem; }
+.basket { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 3rem 0 2rem; }
+.gyul {
+  width: clamp(5.5rem, 13vw, 9.5rem);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.gyul svg { display: block; width: 100%; }
+.gyul .inside { display: none; }
+.gyul.open .inside { display: inline; }
+.gyul.open .whole { display: none; }
+.gyul:hover svg { transform: rotate(-6deg); }
+.gyul[aria-pressed="true"] { background: #8a3a43; }
+.note {
+  min-height: 7.5rem;
+  max-width: 26em;
+  font: clamp(1.375rem, 2.6vw, 2rem)/1.5 var(--display);
+  color: var(--yuzu);
+}
+footer { margin-top: 4rem; }
+
+@media (max-width: 800px) {
+  .outside { grid-template-columns: minmax(0, 1fr); align-content: center; padding-top: 2.5rem; gap: 2.5rem; }
+  .outside p { margin: 1rem 0 1.5rem; }
+  .window { max-width: 34rem; }
+  .shelf { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .shelf li { padding-right: 0; }
+  .shelf .thing { margin-right: 0; height: 10rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam { animation: none; }
+  #frost { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="outside">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div>
+    <h1>밖은 춥고<br>방은 따뜻해요</h1>
+    <p>창문에 성에가 꼈네요. 손으로 문질러 안을 들여다보세요.</p>
+    <button class="melt" type="button">성에 모두 녹이기</button>
+  </div>
+  <div class="window">
+    <div class="pane">
+      <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="불 켜진 방. 이불 덮은 낮은 상 위에 귤과 주전자가 있고, 옆에서 고양이가 자고 있다.">
+        <rect width="1000" height="800" fill="#f3b548"/>
+        <circle cx="500" cy="215" r="330" fill="#f8c965"/>
+        <circle cx="500" cy="215" r="205" fill="#fddc8c"/>
+        <rect y="560" width="1000" height="240" fill="#c9742f"/>
+        <path d="M0 640H1000M0 725H1000" stroke="#b56426" stroke-width="5"/>
+        <!-- 전등 -->
+        <path d="M500 0V130" stroke="#6b2731" stroke-width="7"/>
+        <path d="M400 215Q410 125 500 125T600 215Z" fill="#b8402f"/>
+        <ellipse cx="500" cy="216" rx="42" ry="18" fill="#fff6d8"/>
+        <!-- 책장 -->
+        <g>
+          <path d="M60 430H330" stroke="#8a4b2a" stroke-width="16"/>
+          <path d="M85 330h28v92H85z" fill="#2f5d62"/><path d="M116 348h22v74h-22z" fill="#b8402f"/>
+          <path d="M141 322h32v100h-32z" fill="#fff0d0"/><path d="M178 345l24-7 22 78-24 6z" fill="#567a45"/>
+          <path d="M258 385h48l-7 37h-34z" fill="#fff0d0"/>
+          <path d="M282 385q-34-20-30-58 30 14 30 58 0-50 32-68 6 44-32 68" fill="#567a45"/>
+        </g>
+        <!-- 걸린 목도리와 모자 -->
+        <path d="M700 320H930" stroke="#8a4b2a" stroke-width="14"/>
+        <path d="M735 320h50v190h-50z" fill="#2f5d62"/><path d="M735 440h50M735 465h50" stroke="#eaf2f5" stroke-width="9"/>
+        <path d="M740 510v20M752 510v20M764 510v20M776 510v20" stroke="#2f5d62" stroke-width="6"/>
+        <path d="M835 408q0-78 48-78t48 78z" fill="#b8402f"/><rect x="826" y="398" width="114" height="30" rx="15" fill="#fff0d0"/><circle cx="883" cy="326" r="19" fill="#fff0d0"/>
+        <!-- 이불 상 -->
+        <path d="M250 560H750Q800 690 850 735Q500 800 150 735Q205 690 250 560Z" fill="#8c2f3a"/>
+        <path d="M345 565Q315 690 280 755M500 565V771M655 565Q685 690 720 755M213 645Q500 690 787 645" stroke="#f3b548" stroke-width="8" fill="none"/>
+        <rect x="225" y="535" width="550" height="32" rx="14" fill="#8a4b2a"/>
+        <!-- 귤 바구니 -->
+        <g fill="#f0801f"><circle cx="335" cy="480" r="29"/><circle cx="390" cy="478" r="30"/><circle cx="363" cy="440" r="28"/></g>
+        <path d="M356 416q12-18 27-10-6 15-27 10" fill="#567a45"/>
+        <path d="M288 484H438Q428 536 398 536H328Q298 536 288 484Z" fill="#fff0d0"/>
+        <!-- 주전자 -->
+        <path d="M560 440q48-62 96 0" fill="none" stroke="#2f5d62" stroke-width="11"/>
+        <path d="M655 490q34 0 44-40" fill="none" stroke="#2f5d62" stroke-width="17"/>
+        <path d="M550 535q-22-88 58-88t58 88z" fill="#2f5d62"/><circle cx="608" cy="442" r="9" fill="#fff0d0"/>
+        <path class="steam" d="M704 432q-18-22 0-44t0-44" fill="none" stroke="#fff6d8" stroke-width="9" stroke-linecap="round"/>
+        <!-- 찻잔 -->
+        <path d="M472 497h58q0 38-20 38h-18q-20 0-20-38z" fill="#fff0d0"/>
+        <!-- 고양이 -->
+        <path d="M800 742q-8-92 82-92t88 92q-85 24-170 0z" fill="#fff0d0"/>
+        <path d="M873 651q44-6 72 28-34 26-72-28" fill="#d98b3e"/>
+        <path d="M784 700l3-44 25 17h22l25-17 3 44q-2 40-39 40t-39-40z" fill="#fff0d0"/>
+        <path d="M784 700l3-44 25 17q-6 22-28 27" fill="#d98b3e"/>
+        <path d="M798 703q8 8 16 0M832 703q8 8 16 0M819 716q4 5 8 0" fill="none" stroke="#3b161c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M965 735q-45 32-112 10" fill="none" stroke="#d98b3e" stroke-width="20" stroke-linecap="round"/>
+      </svg>
+      <canvas id="frost" aria-hidden="true"></canvas>
+      <div class="bars"></div>
+    </div>
+    <svg class="sill" viewBox="0 0 540 40" aria-hidden="true">
+      <rect y="18" width="540" height="22" rx="4" fill="#6f3a1f"/>
+      <path d="M6 26C6 8 60 6 110 10S220 3 290 9S420 4 470 8S534 10 534 26C510 34 490 24 450 25S380 33 340 27S230 24 190 28S90 24 60 28S14 34 6 26Z" fill="#eaf2f5"/>
+    </svg>
+  </div>
+  <svg class="drift" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q180 0 420 38T860 30T1200 45V80H0Z" fill="#eaf2f5"/></svg>
+</section>
+
+<section class="kitchen">
+  <h2>부엌에서 몸부터 녹여요</h2>
+  <p>재료 한두 가지면 되는 겨울 간식 세 가지예요.</p>
+  <ul class="shelf">
+    <li>
+      <div class="thing"><svg viewBox="0 0 240 200" aria-hidden="true">
+        <path d="M8 200Q0 150 60 128T190 122Q240 136 228 172T170 200Z" fill="#7b2b45"/>
+        <path d="M62 142Q120 112 182 134Q204 150 172 164Q112 184 72 170Q42 158 62 142Z" fill="#f79a2e"/>
+        <path d="M84 152q30-14 62-6M104 166q28 0 48-10" stroke="#fdd06a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M92 102q-14-18 0-36t0-36M140 98q-14-18 0-36t0-36" stroke="#fff6d8" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg></div>
+      <h3>군고구마</h3>
+      <p>씻어서 물기를 닦고 에어프라이어 180도에 40분. 20분쯤에 한 번 뒤집고, 젓가락이 쑥 들어가면 다 익은 거예요.</p>
+    </li>
+    <li>
+      <div class="thing"><svg viewBox="0 0 240 200" aria-hidden="true">
+        <path d="M168 106q52-4 48 34t-56 34" fill="none" stroke="#fff6e2" stroke-width="15"/>
+        <path d="M30 86H180V150Q180 200 134 200H76Q30 200 30 150Z" fill="#fff6e2"/>
+        <ellipse cx="105" cy="86" rx="75" ry="20" fill="#e58a1c"/>
+        <circle cx="86" cy="84" r="15" fill="#fbe07f"/><circle cx="122" cy="90" r="12" fill="#fbe07f"/>
+        <path d="M82 52q-12-14 0-26t0-22M124 52q-12-14 0-26t0-22" stroke="#fff6d8" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg></div>
+      <h3>유자차</h3>
+      <p>유자청 두 큰술에 뜨거운 물 200ml. 끓인 물을 1~2분 식혀서 부으면 향이 더 오래 남아요.</p>
+    </li>
+    <li>
+      <div class="thing"><svg viewBox="0 0 240 200" aria-hidden="true">
+        <path d="M8 96H232Q226 200 150 200H90Q14 200 8 96Z" fill="#2f5d62"/>
+        <ellipse cx="120" cy="96" rx="112" ry="30" fill="#24494d"/>
+        <ellipse cx="120" cy="99" rx="98" ry="23" fill="#7a2c36"/>
+        <circle cx="86" cy="96" r="15" fill="#fff6e2"/><circle cx="124" cy="106" r="15" fill="#fff6e2"/><circle cx="154" cy="92" r="15" fill="#fff6e2"/>
+      </svg></div>
+      <h3>단팥죽</h3>
+      <p>팥앙금 200g을 물 300ml에 풀어 약불에서 저어요. 끓으면 새알심을 넣고, 동동 떠오르면 1분만 더.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="floor">
+  <h2>아랫목에 귤을 두었어요</h2>
+  <p class="lead">하나 까 보세요. 오늘 밤 해볼 만한 일이 들어 있어요.</p>
+  <div class="basket"></div>
+  <p class="note" aria-live="polite">어느 것부터 깔까요?</p>
+  <footer>감기 조심하고, 따뜻하게 지내세요.</footer>
+</section>
+</main>
+
+<script>
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* 성에 */
+const frost = document.getElementById('frost');
+const fx = frost.getContext('2d');
+const meltButton = document.querySelector('.melt');
+let last = null;
+
+function crystal(x, y, len, angle, depth) {
+  const ex = x + Math.cos(angle) * len, ey = y + Math.sin(angle) * len;
+  fx.beginPath(); fx.moveTo(x, y); fx.lineTo(ex, ey); fx.stroke();
+  if (!depth) return;
+  for (let t = .3; t < 1; t += .22) {
+    const bx = x + (ex - x) * t, by = y + (ey - y) * t;
+    for (const side of [-1, 1]) crystal(bx, by, len * .38 * (1.2 - t), angle + side * Math.PI / 3, depth - 1);
+  }
+}
+function drawFrost() {
+  const w = frost.clientWidth, h = frost.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  frost.width = w * d; frost.height = h * d;
+  fx.scale(d, d);
+  fx.fillStyle = 'rgba(196,217,226,.93)';
+  fx.fillRect(0, 0, w, h);
+  fx.strokeStyle = 'rgba(255,255,255,.6)';
+  for (let i = 0; i < 70; i++) {
+    fx.lineWidth = .6 + Math.random();
+    const edge = i % 4, r = Math.random();
+    const x = edge === 0 ? 0 : edge === 1 ? w : r * w;
+    const y = edge === 2 ? 0 : edge === 3 ? h : r * h;
+    const inward = Math.atan2(h / 2 - y, w / 2 - x) + (Math.random() - .5);
+    crystal(x, y, w * (.1 + Math.random() * .2), inward, 2);
+  }
+  // 이미 누군가 닦아 둔 자리
+  wipe(w * .34, h * .6, w * .68, h * .52);
+  wipe(w * .36, h * .7, w * .66, h * .64);
+  last = null;
+}
+function wipe(x0, y0, x1, y1) {
+  const r = Math.max(26, frost.clientWidth * .065);
+  fx.save();
+  fx.globalCompositeOperation = 'destination-out';
+  fx.lineCap = 'round';
+  for (const [size, alpha] of [[2.3, .25], [1.9, .5], [1.5, 1]]) {
+    fx.strokeStyle = `rgba(0,0,0,${alpha})`;
+    fx.lineWidth = r * size;
+    fx.beginPath(); fx.moveTo(x0, y0); fx.lineTo(x1 + .01, y1); fx.stroke();
+  }
+  fx.restore();
+}
+function rub(e) {
+  const b = frost.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  wipe(last ? last.x : x, last ? last.y : y, x, y);
+  last = { x, y };
+}
+frost.addEventListener('pointerdown', e => { last = null; rub(e); });
+frost.addEventListener('pointermove', rub);
+frost.addEventListener('pointerleave', () => last = null);
+meltButton.addEventListener('click', () => {
+  if (frost.classList.contains('gone')) {
+    drawFrost();
+    frost.classList.remove('gone');
+    meltButton.textContent = '성에 모두 녹이기';
+  } else {
+    frost.classList.add('gone');
+    meltButton.textContent = '다시 성에 끼우기';
+  }
+});
+
+/* 눈 */
+const snow = document.getElementById('snow');
+const sx = snow.getContext('2d');
+let flakes = [], W = 0, H = 0, visible = true, raf = 0;
+function sizeSnow() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = snow.clientWidth; H = snow.clientHeight;
+  snow.width = W * d; snow.height = H * d;
+  sx.setTransform(d, 0, 0, d, 0, 0);
+  flakes = Array.from({ length: Math.min(110, W / 11) }, () => ({
+    x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3, p: Math.random() * 6
+  }));
+  paintSnow();
+}
+function paintSnow() {
+  sx.clearRect(0, 0, W, H);
+  sx.fillStyle = 'rgba(234,242,245,.4)';
+  for (const f of flakes) { sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill(); }
+}
+function tick(t) {
+  for (const f of flakes) {
+    f.y += .2 + f.r * .22;
+    f.x += Math.sin(t / 1800 + f.p) * .25;
+    if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+  }
+  paintSnow();
+  raf = requestAnimationFrame(tick);
+}
+function runSnow() {
+  cancelAnimationFrame(raf);
+  if (visible && !calm.matches) raf = requestAnimationFrame(tick);
+}
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; runSnow(); }).observe(snow);
+calm.addEventListener('change', runSnow);
+
+// 모바일 주소창 때문에 높이만 바뀔 때는 다시 그리지 않음
+let width = 0;
+function fit() {
+  if (innerWidth === width) return;
+  width = innerWidth;
+  sizeSnow(); drawFrost();
+}
+addEventListener('resize', fit);
+fit();
+
+/* 귤 */
+const ideas = [
+  '오래 연락 못 한 친구에게 “잘 지내?” 한마디 보내기.',
+  '자기 전에 따뜻한 물에 10분만 발 담그기.',
+  '방 불을 끄고 작은 조명 하나만 켠 채 노래 세 곡 듣기.',
+  '읽다 만 책을 이불 속에서 딱 열 쪽만 더 읽기.',
+  '내일 입을 양말을 미리 이불 밑에 넣어 두기.',
+  '올해 좋았던 날 세 개를 종이에 적어 보기.'
+];
+const basket = document.querySelector('.basket'), note = document.querySelector('.note');
+const petals = Array.from({ length: 5 }, (_, i) => `<ellipse cx="60" cy="24" rx="17" ry="22" transform="rotate(${i * 72} 60 60)"/>`).join('');
+const segments = Array.from({ length: 8 }, (_, i) => `<path d="M60 58Q47 42 52 33Q60 27 68 33Q73 42 60 58Z" transform="rotate(${i * 45} 60 60)"/>`).join('');
+ideas.forEach((idea, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'gyul';
+  b.setAttribute('aria-label', `${i + 1}번째 귤 까기`);
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <g class="whole"><ellipse cx="60" cy="65" rx="46" ry="41" fill="#f0801f"/><path d="M28 54q8-16 24-19" stroke="#fbb25a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60 28q14-20 32-13-8 20-32 13" fill="#7fa25c"/><circle cx="60" cy="29" r="4" fill="#567a45"/></g>
+    <g class="inside"><g fill="#f0801f">${petals}</g><circle cx="60" cy="60" r="33" fill="#ffe3b0"/><g fill="#f99a2f">${segments}</g></g></svg>`;
+  b.addEventListener('click', () => {
+    basket.querySelectorAll('.gyul').forEach(g => g.setAttribute('aria-pressed', g === b));
+    b.classList.add('open');
+    b.setAttribute('aria-label', `${i + 1}번째 귤, 다시 보기`);
+    note.textContent = idea;
+  });
+  basket.append(b);
+});
+</script>
+</body>
+</html>
